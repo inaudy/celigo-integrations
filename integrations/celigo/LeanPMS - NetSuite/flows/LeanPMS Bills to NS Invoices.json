@@ -1,0 +1,46 @@
+﻿{
+  "_id": "6a292f07c2cd3271c8843281",
+  "lastModified": "2026-06-10T09:31:51.388Z",
+  "name": "LeanPMS Bills to NS Invoices",
+  "description": "Fetches bills from LeanPMS, resolves the guest to a NetSuite customer, then creates or updates NS invoices via upsert on externalid (LEANPMS-{id}).",
+  "disabled": true,
+  "schedule": "? 5 1 * * *",
+  "timezone": "UTC",
+  "_integrationId": "6a292ade3f675a594d244a9a",
+  "pageGenerators": [
+    {
+      "_exportId": "6a292bb9c2cd3271c88397c2"
+    }
+  ],
+  "pageProcessors": [
+    {
+      "type": "export",
+      "_exportId": "6a292bf13f675a594d24daca",
+      "proceedOnFailure": true,
+      "responseMapping": {
+        "fields": [
+          {
+            "extract": "data[0].id",
+            "generate": "ns_customer_id"
+          }
+        ],
+        "lists": []
+      }
+    },
+    {
+      "type": "import",
+      "_importId": "6a292ebf715132b80aaac11c",
+      "responseMapping": {
+        "fields": [],
+        "lists": []
+      }
+    }
+  ],
+  "createdAt": "2026-06-10T09:31:51.110Z",
+  "sandbox": true,
+  "autoResolveMatchingTraceKeys": true,
+  "logging": {
+    "mode": "accountLevel"
+  }
+}
+

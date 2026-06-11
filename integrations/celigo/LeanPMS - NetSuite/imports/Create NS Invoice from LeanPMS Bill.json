@@ -1,0 +1,83 @@
+﻿{
+  "_id": "6a292ebf715132b80aaac11c",
+  "createdAt": "2026-06-10T09:30:39.805Z",
+  "lastModified": "2026-06-10T09:30:40.061Z",
+  "name": "Create NS Invoice from LeanPMS Bill",
+  "description": "Creates or updates a NetSuite invoice from a LeanPMS bill. PreMap script normalises billitem_set into the NS item sublist format and stamps externalid for upsert deduplication.",
+  "_connectionId": "66169c560728f69a7c71d8eb",
+  "distributed": true,
+  "apiIdentifier": "ibd06e92fd",
+  "hooks": {
+    "preMap": {
+      "function": "preMapFunction",
+      "_scriptId": "6a292b5c3f675a594d24a3d6"
+    }
+  },
+  "sandbox": true,
+  "lookups": [],
+  "netsuite_da": {
+    "restletVersion": "suitebundle",
+    "operation": "addupdate",
+    "recordType": "invoice",
+    "internalIdLookup": {
+      "extract": "externalid",
+      "searchField": "externalId",
+      "operator": "is"
+    },
+    "lookups": [],
+    "mapping": {
+      "fields": [
+        {
+          "extract": "date",
+          "generate": "trandate"
+        },
+        {
+          "extract": "ns_customer_id",
+          "generate": "entity",
+          "internalId": true
+        },
+        {
+          "extract": "id",
+          "generate": "otherrefnum"
+        },
+        {
+          "extract": "name",
+          "generate": "memo"
+        },
+        {
+          "extract": "externalid",
+          "generate": "externalid"
+        }
+      ],
+      "lists": [
+        {
+          "generate": "item",
+          "fields": [
+            {
+              "extract": "erp_code",
+              "generate": "item.externalid"
+            },
+            {
+              "extract": "description",
+              "generate": "description"
+            },
+            {
+              "extract": "quantity",
+              "generate": "quantity"
+            },
+            {
+              "extract": "rate",
+              "generate": "rate"
+            },
+            {
+              "extract": "amount",
+              "generate": "amount"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "adaptorType": "NetSuiteDistributedImport"
+}
+

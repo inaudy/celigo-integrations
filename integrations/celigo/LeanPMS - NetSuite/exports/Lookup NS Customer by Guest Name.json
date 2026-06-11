@@ -1,0 +1,37 @@
+﻿{
+  "_id": "6a292bf13f675a594d24daca",
+  "createdAt": "2026-06-10T09:18:41.949Z",
+  "lastModified": "2026-06-10T09:18:42.002Z",
+  "name": "Lookup NS Customer by Guest Name",
+  "description": "Searches NetSuite for a customer matching the LeanPMS bill guest name or identification. Returns NS internal ID used as entity on the invoice. Customize criteria to match your NS customer identification strategy.",
+  "_connectionId": "66169c560728f69a7c71d8eb",
+  "apiIdentifier": "e62c51615c",
+  "asynchronous": true,
+  "isLookup": true,
+  "sandbox": true,
+  "netsuite": {
+    "type": "restlet",
+    "skipGrouping": true,
+    "statsOnly": false,
+    "restlet": {
+      "recordType": "customer",
+      "searchId": "397",
+      "useSS2Restlets": false,
+      "restletVersion": "suitebundle",
+      "criteria": [
+        {
+          "field": "altname",
+          "operator": "is",
+          "searchValue": "{{{name}}}"
+        }
+      ],
+      "columns": []
+    },
+    "distributed": {
+      "executionContext": [],
+      "executionType": []
+    }
+  },
+  "adaptorType": "NetSuiteExport"
+}
+

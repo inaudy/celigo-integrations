@@ -1,0 +1,53 @@
+﻿{
+    "_id":  "66169c560728f69a7c71d8eb",
+    "createdAt":  "2024-04-10T14:04:06.598Z",
+    "lastModified":  "2025-11-25T20:14:34.582Z",
+    "type":  "netsuite",
+    "name":  "Netsuite test Rodolfo",
+    "offline":  false,
+    "debugDate":  "2024-09-04T18:46:47.432Z",
+    "sandbox":  true,
+    "debugUntil":  "2024-09-04T18:46:47.432Z",
+    "enableMicroBatchForOneToMany":  true,
+    "enableCsvObjectParsing":  true,
+    "netsuite":  {
+                     "account":  "TSTDRV2764096",
+                     "roleId":  "3",
+                     "requestLevelCredentials":  true,
+                     "dataCenterURLs":  {
+                                            "webservicesDomain":  "https://tstdrv2764096.suitetalk.api.netsuite.com",
+                                            "restDomain":  "https://tstdrv2764096.restlets.api.netsuite.com",
+                                            "systemDomain":  "https://tstdrv2764096.app.netsuite.com"
+                                        },
+                     "tokenId":  "******",
+                     "tokenSecret":  "******",
+                     "entityId":  "5525",
+                     "wsdlVersion":  "latest",
+                     "concurrencyLevel":  5,
+                     "targetConcurrencyLevel":  5,
+                     "suiteAppInstalled":  true,
+                     "authType":  "token-auto"
+                 },
+    "autoRecoverRateLimitErrors":  true,
+    "microServices":  {
+                          "disableNetSuiteWebservices":  false,
+                          "disableRdbms":  false,
+                          "disableNetSuiteDistributed":  false,
+                          "disableHttp":  false,
+                          "disableS3":  false,
+                          "disableSalesforce":  false,
+                          "disableAs2":  false,
+                          "disableAs2File":  false,
+                          "disableFile":  false,
+                          "disableFtp":  false,
+                          "disableNetSuiteProxy":  false,
+                          "disableNsFile":  false,
+                          "disableDataLoaderFile":  false
+                      },
+    "queues":  [
+                   {
+                       "name":  "66169c560728f69a7c71d8eb",
+                       "size":  0
+                   }
+               ]
+}

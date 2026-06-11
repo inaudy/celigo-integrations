@@ -1,0 +1,66 @@
+﻿{
+    "_id":  "6a292b43c2cd3271c883775e",
+    "createdAt":  "2026-06-10T09:15:47.452Z",
+    "lastModified":  "2026-06-11T03:14:37.081Z",
+    "type":  "http",
+    "name":  "LeanPMS - DPH",
+    "offline":  true,
+    "sandbox":  true,
+    "enableMicroBatchForOneToMany":  true,
+    "enableCsvObjectParsing":  true,
+    "http":  {
+                 "formType":  "http",
+                 "mediaType":  "json",
+                 "baseURI":  "https://dph-pms.leanhotelsystem.com",
+                 "concurrencyLevel":  25,
+                 "targetConcurrencyLevel":  25,
+                 "ping":  {
+                              "relativeURI":  "/api/v2/bills/",
+                              "method":  "GET"
+                          },
+                 "unencrypted":  {
+                                     "username":  "REPLACE_WITH_USERNAME"
+                                 },
+                 "encrypted":  "******",
+                 "isRest":  false,
+                 "useNewAuthFailSchema":  true,
+                 "auth":  {
+                              "type":  "token",
+                              "failStatusCode":  401,
+                              "failures":  [
+                                               {
+                                                   "statusCode":  401
+                                               }
+                                           ],
+                              "token":  {
+                                            "location":  "header",
+                                            "headerName":  "Authorization",
+                                            "scheme":  "Token",
+                                            "refreshMethod":  "POST",
+                                            "refreshRelativeURI":  "/api/auth/",
+                                            "refreshBody":  "{\"username\":\"{{{connection.unencrypted.username}}}\",\"password\":\"{{{connection.encrypted.password}}}\"}",
+                                            "refreshMediaType":  "json",
+                                            "refreshTokenPath":  "token"
+                                        }
+                          }
+             },
+    "autoRecoverRateLimitErrors":  true,
+    "microServices":  {
+                          "disableNetSuiteWebservices":  false,
+                          "disableNetSuiteDistributed":  false,
+                          "disableNetSuiteProxy":  false,
+                          "disableHttp":  false,
+                          "disableS3":  false,
+                          "disableSalesforce":  false,
+                          "disableAs2":  false,
+                          "disableFtp":  false,
+                          "disableAs2File":  false,
+                          "disableDataLoaderFile":  false
+                      },
+    "queues":  [
+                   {
+                       "name":  "6a292b43c2cd3271c883775e",
+                       "size":  0
+                   }
+               ]
+}

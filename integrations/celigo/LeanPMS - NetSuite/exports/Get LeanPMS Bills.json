@@ -1,0 +1,28 @@
+﻿{
+  "_id": "6a292bb9c2cd3271c88397c2",
+  "createdAt": "2026-06-10T09:17:45.802Z",
+  "lastModified": "2026-06-10T09:17:45.858Z",
+  "name": "Get LeanPMS Bills",
+  "description": "Incremental fetch of hotel bills from LeanPMS. Uses date_from for delta filtering and page-based pagination (DRF default). Verify query-param names against your LeanPMS API docs if needed.",
+  "_connectionId": "6a292b43c2cd3271c883775e",
+  "apiIdentifier": "e890a8626f",
+  "asynchronous": true,
+  "sandbox": true,
+  "http": {
+    "relativeURI": "/api/v2/bills/?date_from={{formatDate lastExportDateTime 'YYYY-MM-DD'}}&page={{export.http.paging.page}}",
+    "method": "GET",
+    "isRest": false,
+    "sendAuthForFileDownloads": false,
+    "formType": "http",
+    "paging": {
+      "method": "page",
+      "page": 1,
+      "maxCountPath": "count"
+    },
+    "response": {
+      "resourcePath": "results"
+    }
+  },
+  "adaptorType": "HTTPExport"
+}
+

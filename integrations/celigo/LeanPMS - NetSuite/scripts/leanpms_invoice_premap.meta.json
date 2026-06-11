@@ -1,0 +1,10 @@
+﻿{
+    "_id":  "6a292b5c3f675a594d24a3d6",
+    "lastModified":  "2026-06-10T09:16:12.768Z",
+    "createdAt":  "2026-06-10T09:16:12.768Z",
+    "name":  "leanpms_invoice_premap",
+    "description":  "Normalises LeanPMS bill data for NetSuite invoice import: renames billitem_set to item[], assigns a unique externalid for upsert deduplication, and sanitises description strings.",
+    "sandbox":  true,
+    "postResponseHookToProcessOnChildRecord":  false,
+    "content":  "function preMapFunction(options) {\n  return options.data.map(function(d) {\n\n    // Build unique external ID for NS invoice upsert / deduplication\n    d.externalid = \u0027LEANPMS-\u0027 + String(d.id);\n\n    // Rename billitem_set -\u003e item[] for NS invoice Items sublist mapping\n    if (Array.isArray(d.billitem_set) \u0026\u0026 d.billitem_set.length \u003e 0) {\n      d.item = d.billitem_set.map(function(line, idx) {\n        var desc = (line.description || line.short_description || \u0027\u0027).substring(0, 300);\n        // Sanitise special characters that break JSON bodies\n        desc = desc.replace(/\"/g, \u0027 inches\u0027).replace(/\u0005/g, \u0027 \u0027).replace(/\n/g, \u0027 \u0027).replace(/\t/g, \u0027 \u0027);\n        return {\n          erp_code:    line.erp_code || \u0027\u0027,\n          description: desc,\n          quantity:    line.quantity || 1,\n          rate:        line.value   || 0,\n          amount:      line.value   || 0\n        };\n      });\n    } else {\n      d.item = [];\n    }\n\n    return { data: d };\n  });\n}"
+}

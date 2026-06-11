@@ -1,0 +1,32 @@
+﻿{
+    "_id":  "6a292ade3f675a594d244a9a",
+    "lastModified":  "2026-06-10T09:31:51.349Z",
+    "name":  "LeanPMS - NetSuite",
+    "install":  [
+
+                ],
+    "sandbox":  true,
+    "_registeredConnectionIds":  [
+                                     "66169c560728f69a7c71d8eb",
+                                     "6a292b43c2cd3271c883775e"
+                                 ],
+    "_registeredLookupCacheIds":  [
+
+                                  ],
+    "installSteps":  [
+
+                     ],
+    "uninstallSteps":  [
+
+                       ],
+    "changeEditionSteps":  [
+
+                           ],
+    "flowGroupings":  [
+
+                      ],
+    "apiGroupings":  [
+
+                     ],
+    "createdAt":  "2026-06-10T09:14:06.658Z"
+}
